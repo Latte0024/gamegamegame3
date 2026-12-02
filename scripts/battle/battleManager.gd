@@ -261,8 +261,8 @@ func _enemy_turn():
 	
 	
 	if a == 2 and playerturn == false and BattleGlobals.ultimate < 5:
-		
-		
+
+		$HBoxContainer/blueflash/Player.set_global_position(Vector2(550,300))
 		$HBoxContainer/blueflash.visible = true
 		$HBoxContainer/blueflash/AnimatedSprite2D.play("up")
 		await get_tree().create_timer(0.2).timeout

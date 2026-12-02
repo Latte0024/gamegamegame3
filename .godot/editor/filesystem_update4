@@ -5,12 +5,21 @@ res://scripts/battle/resources/party/Mike.tres
 res://scripts/battle/resources/party/Zuri.tres
 res://characters/player/player.gd
 res://scripts/battle/resources/enemies/slime.tres
+res://scripts/battle/enemy.gd
 res://scripts/battle/button.gd
 res://scripts/battle/bullets/spawner.gd
 res://characters/player/player.tscn
-res://characters/player/npc.tscn
-res://scripts/system/textbox.tscn
+res://characters/player/fish.tscn
 res://maps/CH1/Forest.tscn
-res://scripts/system/textbox.gd
+res://scripts/puzzles/talktile.tscn
+res://scripts/system/textbox.tscn
+res://maps/CH1/village.tscn
+res://maps/CH1/unknownroad.tscn
+res://maps/CH1/field.tscn
+res://scripts/battle/battleManager.tscn
 res://scripts/system/dialogue.gd
-res://characters/player/npc.gd
+res://scripts/dialogues/npc dialogue/fish_dialogue.gd
+res://scripts/system/textbox.gd
+res://scripts/puzzles/talktile.gd
+res://scripts/dialogues/npc dialogue/talktile_dialogue.gd
+res://maps/RW/bigtree.tscn

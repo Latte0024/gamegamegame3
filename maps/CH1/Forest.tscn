@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=4 uid="uid://bwxrgu1t8edlv"]
+[gd_scene load_steps=56 format=4 uid="uid://bwxrgu1t8edlv"]
 
 [ext_resource type="Texture2D" uid="uid://ce80gqcs0n77g" path="res://textures/tilesets/Chapter 1/DW_Ground.png" id="1_8bnje"]
 [ext_resource type="Texture2D" uid="uid://rbeptii3wyk5" path="res://textures/tilesets/Chapter 1/DW_Assets1.png" id="2_6qsut"]
@@ -21,7 +21,8 @@
 [ext_resource type="Resource" uid="uid://jwdo22r48kxh" path="res://scripts/battle/resources/enemies/slime.tres" id="14_dypi7"]
 [ext_resource type="Script" uid="uid://b4igwri2pj6ti" path="res://scripts/puzzles/rock_1.gd" id="14_mkr63"]
 [ext_resource type="Texture2D" uid="uid://jrvlq53mahla" path="res://textures/tilesets/Chapter 2/CH2DW_Train.png" id="16_0apqp"]
-[ext_resource type="PackedScene" uid="uid://ddx3ad7fteuha" path="res://characters/player/npc.tscn" id="21_qowa1"]
+[ext_resource type="PackedScene" uid="uid://ddx3ad7fteuha" path="res://characters/player/fish.tscn" id="21_qowa1"]
+[ext_resource type="Script" uid="uid://bf4tr7r44qvjd" path="res://scripts/puzzles/talktile.gd" id="22_sa83c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0apqp"]
 texture = ExtResource("1_8bnje")
@@ -4729,6 +4730,8 @@ tile_size = Vector2i(48, 48)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_beour")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kcidp"]
+
 [node name="Forest" type="Node2D"]
 
 [node name="Layer 1" type="TileMapLayer" parent="."]
@@ -4877,6 +4880,15 @@ tile_set = SubResource("TileSet_4nh3p")
 [node name="npc" parent="." instance=ExtResource("21_qowa1")]
 position = Vector2(981, 775)
 
+[node name="talktile" type="Area2D" parent="."]
+position = Vector2(745, 845)
+script = ExtResource("22_sa83c")
+tilename = "step"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="talktile"]
+shape = SubResource("RectangleShape2D_kcidp")
+
 [node name="Player" parent="." instance=ExtResource("10_2efyf")]
 position = Vector2(53, 739)
 metadata/_edit_group_ = true
@@ -4900,3 +4912,4 @@ metadata/_edit_group_ = true
 [connection signal="area_entered" from="tempswitch1" to="tempswitch1" method="_on_area_entered"]
 [connection signal="area_exited" from="tempswitch1" to="tempswitch1" method="_on_area_exited"]
 [connection signal="timeout" from="tempswitch1/Timer" to="tempswitch1" method="_on_timer_timeout"]
+[connection signal="area_entered" from="talktile" to="talktile" method="_on_area_entered"]

@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://ddx3ad7fteuha"]
+[gd_scene load_steps=8 format=3 uid="uid://ddx3ad7fteuha"]
 
-[ext_resource type="Script" uid="uid://dmygpaej4clt3" path="res://characters/player/npc.gd" id="1_88ae0"]
-[ext_resource type="Texture2D" uid="uid://bxxrnoedr0wql" path="res://textures/characters/main-er_charaters/fishwhatever.png" id="1_uuaap"]
+[ext_resource type="Script" uid="uid://dmygpaej4clt3" path="res://characters/player/fish.gd" id="1_gqtc5"]
+[ext_resource type="Texture2D" uid="uid://bxxrnoedr0wql" path="res://textures/characters/main-er_charaters/fishwhatever.png" id="2_qvyvf"]
+[ext_resource type="Script" uid="uid://d00y1rir60ced" path="res://scripts/dialogues/npc dialogue/fish_dialogue.gd" id="3_qvyvf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_88ae0"]
-atlas = ExtResource("1_uuaap")
+atlas = ExtResource("2_qvyvf")
 region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h48rm"]
@@ -25,10 +26,11 @@ size = Vector2(34, 30)
 size = Vector2(253, 212)
 
 [node name="npc" type="CharacterBody2D"]
-script = ExtResource("1_88ae0")
+script = ExtResource("1_gqtc5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_h48rm")
+script = ExtResource("3_qvyvf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-2, 1)
@@ -42,4 +44,7 @@ shape = SubResource("RectangleShape2D_hmgmn")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
+[node name="Marker2D" type="Marker2D" parent="."]
+
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

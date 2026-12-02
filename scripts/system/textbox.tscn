@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://vm3io1nwfea8" path="res://scripts/system/textbox.gd" id="1_gs21t"]
 [ext_resource type="Texture2D" uid="uid://doa8b6o1xwcv" path="res://textures/system/battle/battle-npr.png" id="2_axjkr"]
-[ext_resource type="Texture2D" uid="uid://djlal0gjlj5ed" path="res://textures/system/dialoguebox.png" id="3_wtc0c"]
+[ext_resource type="Texture2D" uid="uid://cv8knsmkv11mk" path="res://textures/characters/main-er_charaters/dialoguebox.png" id="3_gs21t"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cigtt"]
-atlas = ExtResource("3_wtc0c")
-region = Rect2(7.057, 7.137, 130, 130)
+[sub_resource type="AtlasTexture" id="AtlasTexture_axjkr"]
+atlas = ExtResource("3_gs21t")
+region = Rect2(0, 0, 144, 144)
 
 [node name="textbox" type="Control"]
 layout_mode = 3
@@ -17,7 +17,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gs21t")
 
-[node name="box" type="NinePatchRect" parent="."]
+[node name="choice" type="NinePatchRect" parent="."]
+visible = false
+z_index = 10
 custom_minimum_size = Vector2(512, 160)
 layout_mode = 1
 anchors_preset = 8
@@ -40,36 +42,136 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="HBoxContainer" type="HBoxContainer" parent="box"]
+[node name="HBoxContainer" type="HBoxContainer" parent="choice"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.0110294
-anchor_top = 0.0144231
-anchor_right = 0.733609
-anchor_bottom = 0.316987
-offset_left = 3.35294
-offset_top = 6.69231
-offset_right = 127.392
-offset_bottom = 100.282
+anchor_left = 0.0234375
+anchor_top = 0.075
+anchor_right = 0.976562
+anchor_bottom = 0.925
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="box/HBoxContainer"]
+[node name="VBoxContainer2" type="HBoxContainer" parent="choice/HBoxContainer"]
 layout_mode = 2
-texture = SubResource("AtlasTexture_cigtt")
+size_flags_horizontal = 4
+size_flags_vertical = 4
+metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="box/HBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="choice/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Button1" type="Button" parent="choice/HBoxContainer/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../../../VBoxContainer/Button3")
+focus_neighbor_right = NodePath("../../../HBoxContainer2/Button2")
+focus_neighbor_bottom = NodePath("../../../VBoxContainer/Button4")
+text = "testbutton1
+"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="choice/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Button3" type="Button" parent="choice/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+focus_neighbor_left = NodePath("../../VBoxContainer2/HBoxContainer/Button1")
+focus_neighbor_right = NodePath("../../HBoxContainer2/Button2")
+focus_neighbor_bottom = NodePath("../Button4")
+text = "testbutton3
+"
+
+[node name="Button4" type="Button" parent="choice/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+focus_neighbor_left = NodePath("../../VBoxContainer2/HBoxContainer/Button1")
+focus_neighbor_top = NodePath("../Button3")
+focus_neighbor_right = NodePath("../../HBoxContainer2/Button2")
+text = "testbutton4"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="choice/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 6
+
+[node name="Button2" type="Button" parent="choice/HBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+focus_neighbor_left = NodePath("../../VBoxContainer2/HBoxContainer/Button1")
+focus_neighbor_top = NodePath("../../../HBoxContainer/VBoxContainer/Button3")
+focus_neighbor_bottom = NodePath("../../../HBoxContainer/VBoxContainer/Button4")
+text = "testbutton2
+"
+
+[node name="dialogue" type="NinePatchRect" parent="."]
+custom_minimum_size = Vector2(512, 160)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -80.0
+offset_right = 256.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("2_axjkr")
+region_rect = Rect2(0, 0, 24, 24)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="dialogue"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.015625
+anchor_top = 0.05
+anchor_right = 0.984375
+anchor_bottom = 0.95
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="dialogue/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_axjkr")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="dialogue/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
+mouse_filter = 2
 
-[node name="text" type="RichTextLabel" parent="box/HBoxContainer/HBoxContainer"]
+[node name="text" type="RichTextLabel" parent="dialogue/HBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
+mouse_filter = 2
 bbcode_enabled = true
-text = "aaaaaaaaaaaaaaaaaaaa
+text = "aaaaaaaaaaaaaaaaaaaaű
 "
 scroll_active = false
 scroll_following = true
+visible_characters_behavior = 1
+
+[connection signal="pressed" from="choice/HBoxContainer/VBoxContainer2/HBoxContainer/Button1" to="." method="_on_button_1_pressed"]
+[connection signal="pressed" from="choice/HBoxContainer/VBoxContainer/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="choice/HBoxContainer/VBoxContainer/Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="choice/HBoxContainer/HBoxContainer2/Button2" to="." method="_on_button_2_pressed"]

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkxgae4vk53op"]
+
+[ext_resource type="Script" uid="uid://bf4tr7r44qvjd" path="res://scripts/puzzles/talktile.gd" id="1_qolfs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wc8e"]
+
+[node name="talktile" type="Node2D"]
+
+[node name="talktile" type="Area2D" parent="."]
+script = ExtResource("1_qolfs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="talktile"]
+shape = SubResource("RectangleShape2D_4wc8e")
+
+[connection signal="area_entered" from="talktile" to="talktile" method="_on_area_entered"]

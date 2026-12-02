@@ -82,6 +82,8 @@ offset_right = 408.0
 offset_bottom = 312.0
 
 [node name="textbox" parent="." instance=ExtResource("7_dfdnm")]
+process_mode = 2
+visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5

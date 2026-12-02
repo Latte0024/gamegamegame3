@@ -22,6 +22,7 @@ Puzzleswitch="*res://scripts/puzzles/puzzleswitch.gd"
 BattleGlobals="*res://scripts/battle/battleGlobals.gd"
 PhysicsStuff="*res://scripts/puzzles/physics_stuff.gd"
 Dialogue="*res://scripts/system/dialogue.gd"
+TalktileDialogue="*res://scripts/dialogues/npc dialogue/talktile_dialogue.gd"
 
 [debug]
 

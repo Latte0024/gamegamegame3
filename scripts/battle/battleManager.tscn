@@ -64,9 +64,14 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="blueflash" parent="HBoxContainer" instance=ExtResource("14_my7ul")]
-visible = false
 position = Vector2(-388, -292)
 script = ExtResource("5_jmigx")
+
+[node name="AnimatedSprite2D" parent="HBoxContainer/blueflash" index="0"]
+animation = &"default"
+
+[node name="Player" parent="HBoxContainer/blueflash" index="1"]
+process_mode = 2
 
 [node name="spawner" parent="HBoxContainer/blueflash" index="2"]
 repeat = 1
